@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111916" />
+    <title>Fieldrun — Meadow Run</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="game">
+      <div id="scene" aria-label="3D-Spielwelt"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Fieldrun Startseite">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>FIELD<span class="wordmark-light">RUN</span></span>
+        </a>
+        <div class="topbar-center"><span class="live-dot"></span> MEADOW RUN <span class="topbar-divider">/</span> FREIES TRAINING</div>
+        <div class="topbar-right">
+          <span class="quality-indicator"><span class="quality-dot"></span> HIGH PERFORMANCE</span>
+          <button id="sound-toggle" class="icon-button" title="Sound umschalten" aria-label="Sound umschalten">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hud" aria-label="Spielstatus">
+        <div class="hud-card speed-card">
+          <span class="hud-label"><span class="status-pulse"></span> BEWEGUNG</span>
+          <div class="speed-line"><strong id="speed">0.0</strong><span>KM/H</span></div>
+          <div class="speed-track"><span id="speed-fill"></span></div>
+          <span id="movement-state" class="movement-state">BEREIT</span>
+        </div>
+        <div class="fps-badge"><span id="fps-value">--</span><span>FPS</span></div>
+      </section>
+
+      <section class="vitals-hud" aria-label="Lebenspunkte und Ausdauer">
+        <div class="vital-meter health-meter">
+          <div class="vital-heading"><span class="vital-name"><span class="vital-chip">HP</span> LEBEN</span><strong id="health-value">100%</strong></div>
+          <div class="vital-track health-track" role="meter" aria-label="Lebenspunkte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="health-fill"></span></div>
+        </div>
+        <div class="vital-meter stamina-meter">
+          <div class="vital-heading"><span class="vital-name"><span class="vital-chip">RUN</span> AUSDAUER</span><strong id="stamina-value">100<span>%</span></strong></div>
+          <div class="vital-track stamina-track"><span id="stamina-fill"></span></div>
+        </div>
+      </section>
+
+      <div class="crosshair" aria-hidden="true"><span></span><i></i></div>
+      <div class="location-tag"><span class="location-pin"></span><span>GRÜNE AUEN</span><span class="location-coords" id="coordinates">0.0 / 0.0</span></div>
+
+      <aside class="controls-hint" hidden aria-hidden="true">
+        <div class="hint-head"><span class="hint-symbol">?</span> STEUERUNG <span class="hint-sub">TASTEN</span></div>
+        <div class="hint-row"><span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Bewegen</span></div>
+        <div class="hint-row"><kbd class="wide-key">SHIFT</kbd><span>Sprinten</span></div>
+        <div class="hint-row"><kbd class="wide-key">LEERTASTE</kbd><span>Springen</span></div>
+        <div class="hint-row"><kbd class="wide-key">C</kbd><span>Ducken</span></div>
+        <div class="hint-row"><span class="mouse-icon"><i></i></span><span>Kamera drehen</span></div>
+      </aside>
+
+      <div id="start-screen" class="start-screen">
+        <div class="start-panel">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DEIN ABENTEUER BEGINNT HIER</div>
+          <h1>Raus ins<br /><span>Grüne.</span></h1>
+          <p>Erkunde die Auen. Beweg dich in deinem Tempo. Die Welt gehört dir.</p>
+          <button id="play-button" class="play-button"><span>SPIEL STARTEN</span><span class="play-arrow">↗</span></button>
+          <div class="start-meta"><span><i></i> EINZELSPIELER</span><span>∞ FREIES ERKUNDEN</span></div>
+        </div>
+        <div class="start-footnote">MIT WASD BEWEGEN <span>·</span> MIT DER MAUS UMSCHAUEN</div>
+      </div>
+      <div id="pause-indicator" class="pause-indicator" hidden><span>PAUSIERT</span><small>KLICKEN ZUM WEITERSPIELEN</small></div>
+      <div id="loading" class="loading-screen"><span class="loading-mark"><i></i><i></i><i></i></span><span>WELT WIRD GELADEN</span></div>
+      <div id="error-message" class="error-message" hidden></div>
+    </main>
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>
