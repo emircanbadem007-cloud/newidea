@@ -1,0 +1,15 @@
+{
+  "name": "Grüne Auen",
+  "seed": 20261127,
+  "size": 128,
+  "spawn": [0, 0, 0],
+  "treeCount": 92,
+  "rockCount": 55,
+  "flowerCount": 165,
+  "grassCount": 1800,
+  "grassColor": "#82906a",
+  "skyColor": "#b5d4dd",
+  "fogColor": "#c8d1c5",
+  "fogNear": 72,
+  "fogFar": 196
+}
